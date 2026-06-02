@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCQ Exam - Chapter 9: Motion of Particles in a Plane</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{bn:['Noto Sans Bengali','sans-serif'],en:['Space Grotesk','sans-serif']}}}}
+</script>
+<style>
+:root{--bg:#0a0f1e;--card:rgba(17,24,45,0.85);--border:#1e2d4a;--accent:#00e5a0;--accent2:#ffb020;--fg:#e8edf5;--muted:#7a8ba8;--correct:#00d68f;--wrong:#ff4d6a;--glass:rgba(17,24,45,0.7)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk','Noto Sans Bengali',sans-serif;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.section{display:none}.section.active{display:block}
+
+/* Decorative background */
+.bg-orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.bg-orb-1{width:500px;height:500px;background:rgba(0,229,160,0.06);top:-200px;right:-150px}
+.bg-orb-2{width:400px;height:400px;background:rgba(255,176,32,0.04);bottom:-150px;left:-100px}
+.bg-orb-3{width:250px;height:250px;background:rgba(0,229,160,0.03);top:50%;left:50%;transform:translate(-50%,-50%)}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.025;
+  background-image:linear-gradient(rgba(0,229,160,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,160,0.5) 1px,transparent 1px);
+  background-size:50px 50px}
+
+/* Cards */
+.glass{background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--border)}
+.card-glow{box-shadow:0 0 40px rgba(0,229,160,0.07),0 4px 20px rgba(0,0,0,0.3)}
+
+/* Language buttons */
+.lang-btn{position:relative;overflow:hidden;transition:all 0.3s ease}
+.lang-btn.active{border-color:var(--accent)!important;background:rgba(0,229,160,0.12)!important;color:var(--accent)!important}
+.lang-btn.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.lang-btn:hover{transform:translateY(-2px);border-color:var(--accent)!important}
+
+/* Start button */
+.start-btn{position:relative;overflow:hidden;transition:all 0.3s ease}
+.start-btn:hover{transform:scale(1.03);box-shadow:0 8px 30px rgba(0,229,160,0.3)}
+.start-btn:active{transform:scale(0.98)}
+.start-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);pointer-events:none}
+
+/* Question cards */
+.q-card{transition:all 0.3s ease;border-left:3px solid var(--border)}
+.q-card.answered{border-left-color:var(--accent)}
+.q-card.review-correct{border-left-color:var(--correct);background:rgba(0,214,143,0.04)}
+.q-card.review-wrong{border-left-color:var(--wrong);background:rgba(255,77,106,0.04)}
+
+/* Option buttons */
+.opt-btn{transition:all 0.25s ease;cursor:pointer;position:relative}
+.opt-btn:hover{transform:translateX(3px);border-color:rgba(0,229,160,0.4)!important}
+.opt-btn.selected{background:rgba(0,229,160,0.1)!important;border-color:var(--accent)!important}
+.opt-btn.selected .opt-badge{background:var(--accent)!important;color:#000!important}
+.opt-btn.correct-mark{background:rgba(0,214,143,0.12)!important;border-color:var(--correct)!important}
+.opt-btn.correct-mark .opt-badge{background:var(--correct)!important;color:#000!important}
+.opt-btn.wrong-mark{background:rgba(255,77,106,0.12)!important;border-color:var(--wrong)!important}
+.opt-btn.wrong-mark .opt-badge{background:var(--wrong)!important;color:#000!important}
+
+/* Palette */
+.pal-item{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;border:1px solid var(--border);background:var(--card)}
+.pal-item.pal-done{background:rgba(0,229,160,0.15);border-color:var(--accent);color:var(--accent)}
+.pal-item.pal-hit{box-shadow:0 0 0 2px var(--accent2);border-color:var(--accent2)}
+.pal-item.pal-ok{background:rgba(0,214,143,0.18);border-color:var(--correct);color:var(--correct)}
+.pal-item.pal-no{background:rgba(255,77,106,0.18);border-color:var(--wrong);color:var(--wrong)}
+.pal-item:hover{transform:scale(1.1)}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulseRing{0%,100%{box-shadow:0 0 0 0 rgba(255,176,32,0.4)}50%{box-shadow:0 0 0 8px rgba(255,176,32,0)}}
+@keyframes countUp{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+.anim-fade{animation:fadeUp 0.5s ease forwards}
+.anim-float{animation:float 3.5s ease-in-out infinite}
+.anim-pulse{animation:pulseRing 2s ease-in-out infinite}
+
+/* Timer warning */
+.timer-danger{color:var(--wrong)!important;animation:pulseRing 1s ease-in-out infinite}
+
+/* Confirm modal */
+.confirm-overlay{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;padding:1rem}
+.confirm-box{max-width:420px;width:100%;background:#111828;border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center}
+
+/* Toast */
+.toast{position:fixed;top:80px;right:20px;z-index:1000;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;transform:translateX(120%);transition:transform 0.4s ease}
+.toast.show{transform:translateX(0)}
+
+/* Solution card */
+.sol-card{border-left:3px solid var(--accent);background:rgba(0,229,160,0.03)}
+
+/* Responsive */
+@media(max-width:768px){
+  .pal-item{width:34px;height:34px;font-size:11px}
+  .q-card{padding:1rem!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Background decorations -->
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<!-- ===================== LANDING PAGE ===================== -->
+<div id="secLanding" class="section active relative z-10 min-h-screen flex items-center justify-center px-4 py-8">
+<div class="max-w-2xl w-full anim-fade">
+  <div class="glass card-glow rounded-3xl p-8 md:p-12 text-center">
+    <!-- Icon -->
+    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center anim-float shadow-lg shadow-emerald-500/20">
+      <i class="fas fa-atom text-white text-3xl"></i>
+    </div>
+    <!-- Title -->
+    <h1 class="font-bn text-2xl md:text-3xl font-extrabold mb-1" style="color:var(--fg)">সমতলে কণার গতি</h1>
+    <p class="font-en text-lg md:text-xl font-bold mb-1" style="color:var(--accent)">Motion of Particles in a Plane</p>
+    <p class="text-sm mb-8" style="color:var(--muted)">Higher Mathematics (2nd Paper) | Code: 266 | Chapter 9</p>
+
+    <!-- Info cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+      <div class="glass rounded-xl p-3"><p class="text-xs" style="color:var(--muted)">Questions / প্রশ্ন</p><p class="text-2xl font-bold" style="color:var(--accent)">50</p></div>
+      <div class="glass rounded-xl p-3"><p class="text-xs" style="color:var(--muted)">Marks / নম্বর</p><p class="text-2xl font-bold" style="color:var(--accent2)">50</p></div>
+      <div class="glass rounded-xl p-3"><p class="text-xs" style="color:var(--muted)">Time / সময়</p><p class="text-2xl font-bold" style="color:var(--fg)">50<span class="text-sm font-normal">min</span></p></div>
+      <div class="glass rounded-xl p-3"><p class="text-xs" style="color:var(--muted)">Type / ধরন</p><p class="text-2xl font-bold" style="color:var(--fg)">MCQ</p></div>
+    </div>
+
+    <!-- Language Selection -->
+    <div class="mb-8">
+      <p class="text-sm font-semibold mb-4" style="color:var(--muted)">
+        <i class="fas fa-language mr-2"></i>
+        <span class="lang-ui" data-bn="পরীক্ষার মাধ্যম নির্বাচন করুন" data-en="Select Exam Medium"></span>
+      </p>
+      <div class="flex justify-center gap-4">
+        <button id="btnLangBn" onclick="chooseLang('bn')" class="lang-btn active px-8 py-3 rounded-xl font-bn font-bold text-base border-2" style="border-color:var(--accent);background:rgba(0,229,160,0.12);color:var(--accent)">
+          <i class="fas fa-flag mr-2"></i>বাংলা ভার্সন
+        </button>
+        <button id="btnLangEn" onclick="chooseLang('en')" class="lang-btn px-8 py-3 rounded-xl font-en font-bold text-base border-2" style="border-color:var(--border);background:transparent;color:var(--muted)">
+          <i class="fas fa-globe mr-2"></i>English Version
+        </button>
+      </div>
+      <p class="text-xs mt-3" style="color:var(--muted)">
+        <span class="lang-ui" data-bn="বর্তমানে নির্বাচিত:" data-en="Currently selected:"></span>
+        <span id="langLabel" class="font-semibold" style="color:var(--accent)">বাংলা ভার্সন</span>
+      </p>
+    </div>
+
+    <!-- Start Button -->
+    <button onclick="startExam()" class="start-btn px-12 py-4 rounded-2xl font-bold text-lg text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/25">
+      <i class="fas fa-play mr-2"></i>
+      <span class="lang-ui" data-bn="পরীক্ষা শুরু করুন" data-en="Start Exam"></span>
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- ===================== EXAM PAGE ===================== -->
+<div id="secExam" class="section relative z-10">
+  <!-- Sticky Top Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 glass" style="border-bottom:1px solid var(--border)">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold px-2 py-1 rounded-md" style="background:rgba(0,229,160,0.12);color:var(--accent)">Ch-9</span>
+        <span class="text-xs hidden md:inline" style="color:var(--muted)">|</span>
+        <span class="text-xs hidden md:inline" style="color:var(--muted)">
+          <span class="lang-ui" data-bn="সমতলে কণার গতি" data-en="Motion in a Plane"></span>
+        </span>
+      </div>
+      <div id="timerBox" class="flex items-center gap-2 px-4 py-1.5 rounded-xl glass text-sm font-mono font-bold" style="color:var(--accent2)">
+        <i class="fas fa-clock text-xs"></i><span id="timerText">50:00</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs" style="color:var(--muted)"><span id="cntDone">0</span>/50</span>
+        <button onclick="openPalModal()" class="md:hidden w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--card);border:1px solid var(--border)" aria-label="Question palette">
+          <i class="fas fa-th text-xs" style="color:var(--accent)"></i>
+        </button>
+      </div>
+    </div>
+    <div class="h-0.5" style="background:var(--border)"><div id="progressBar" class="h-full transition-all duration-300" style="background:var(--accent);width:0%"></div></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="pt-16 pb-24 max-w-7xl mx-auto px-4 flex gap-6">
+    <!-- Questions -->
+    <div id="qList" class="flex-1 space-y-3"></div>
+    <!-- Sidebar Palette -->
+    <div id="sidebarPal" class="hidden md:block w-56 flex-shrink-0">
+      <div class="sticky top-16 glass rounded-2xl p-4">
+        <h3 class="text-xs font-bold mb-3" style="color:var(--muted)"><i class="fas fa-th mr-1"></i>Question Palette</h3>
+        <div id="palGrid" class="grid grid-cols-5 gap-1.5 mb-4"></div>
+        <div class="space-y-1.5 text-xs mb-4" style="color:var(--muted)">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded" style="background:var(--card);border:1px solid var(--border)"></span><span class="lang-ui" data-bn="উত্তর দেওয়া হয়নি" data-en="Not answered"></span></div>
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded" style="background:rgba(0,229,160,0.25);border:1px solid var(--accent)"></span><span class="lang-ui" data-bn="উত্তর দেওয়া হয়েছে" data-en="Answered"></span></div>
+        </div>
+        <button onclick="confirmSubmit()" class="w-full px-3 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 transition-all">
+          <i class="fas fa-paper-plane mr-1"></i>
+          <span class="lang-ui" data-bn="জমা দিন ও নম্বর দেখুন" data-en="Submit & Obtain Marks"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 glass px-4 py-2.5 flex items-center justify-between" style="border-top:1px solid var(--border)">
+    <span class="text-xs" style="color:var(--muted)"><span id="cntDoneM">0</span>/50 <span class="lang-ui" data-bn="উত্তর দেওয়া হয়েছে" data-en="Answered"></span></span>
+    <button onclick="confirmSubmit()" class="px-5 py-2 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-amber-500 to-orange-500">
+      <i class="fas fa-paper-plane mr-1"></i><span class="lang-ui" data-bn="জমা দিন" data-en="Submit"></span>
+    </button>
+  </div>
+</div>
+
+<!-- ===================== RESULT PAGE ===================== -->
+<div id="secResult" class="section relative z-10 min-h-screen flex items-center justify-center px-4 py-8">
+<div class="max-w-lg w-full anim-fade">
+  <div class="glass card-glow rounded-3xl p-8 md:p-12 text-center">
+    <div id="resIcon" class="w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center text-4xl"></div>
+    <h2 id="resTitle" class="text-2xl font-extrabold mb-1"></h2>
+    <p id="resSub" class="text-sm mb-8" style="color:var(--muted)"></p>
+    <div class="flex justify-center gap-8 mb-8">
+      <div><p class="text-4xl font-extrabold" style="color:var(--correct)" id="resCorrect">0</p><p class="text-xs" style="color:var(--muted)"><span class="lang-ui" data-bn="সঠিক" data-en="Correct"></span></p></div>
+      <div class="w-px" style="background:var(--border)"></div>
+      <div><p class="text-4xl font-extrabold" style="color:var(--wrong)" id="resWrong">0</p><p class="text-xs" style="color:var(--muted)"><span class="lang-ui" data-bn="ভুল" data-en="Wrong"></span></p></div>
+      <div class="w-px" style="background:var(--border)"></div>
+      <div><p class="text-4xl font-extrabold" style="color:var(--muted)" id="resSkip">0</p><p class="text-xs" style="color:var(--muted)"><span class="lang-ui" data-bn="বাদ" data-en="Skipped"></span></p></div>
+    </div>
+    <div class="glass rounded-xl p-5 mb-8">
+      <div class="flex justify-between items-center mb-3">
+        <span class="text-sm font-semibold" style="color:var(--muted)"><span class="lang-ui" data-bn="প্রাপ্ত নম্বর" data-en="Marks Obtained"></span></span>
+        <span class="text-2xl font-extrabold" style="color:var(--accent)" id="resMarks">0/50</span>
+      </div>
+      <div class="h-3 rounded-full overflow-hidden" style="background:var(--border)">
+        <div id="resBar" class="h-full rounded-full transition-all duration-1000" style="background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%"></div>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <button onclick="showSolutions()" class="px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105" style="background:rgba(0,229,160,0.12);color:var(--accent);border:1px solid var(--accent)">
+        <i class="fas fa-book-open mr-2"></i><span class="lang-ui" data-bn="সম্পূর্ণ সমাধান দেখুন" data-en="See Complete Solutions"></span>
+      </button>
+      <button onclick="retakeExam()" class="px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105" style="background:rgba(255,176,32,0.12);color:var(--accent2);border:1px solid var(--accent2)">
+        <i class="fas fa-redo mr-2"></i><span class="lang-ui" data-bn="পুনরায় পরীক্ষা দিন" data-en="Retake Exam"></span>
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== SOLUTIONS PAGE ===================== -->
+<div id="secSolutions" class="section relative z-10">
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-extrabold" style="color:var(--accent)"><i class="fas fa-book-open mr-2"></i><span class="lang-ui" data-bn="সম্পূর্ণ সমাধান" data-en="Complete Solutions"></span></h2>
+    <button onclick="goTo('secResult')" class="px-4 py-2 rounded-lg text-sm font-semibold" style="background:var(--card);border:1px solid var(--border);color:var(--muted)">
+      <i class="fas fa-arrow-left mr-1"></i><span class="lang-ui" data-bn="ফিরে যান" data-en="Back"></span>
+    </button>
+  </div>
+  <div id="solList" class="space-y-4"></div>
+  <div class="text-center mt-10 mb-12">
+    <button onclick="retakeExam()" class="px-10 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:scale-105 transition-all shadow-lg shadow-emerald-500/20">
+      <i class="fas fa-redo mr-2"></i><span class="lang-ui" data-bn="পুনরায় পরীক্ষা দিন" data-en="Retake Exam"></span>
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- ===================== PALETTE MODAL (Mobile) ===================== -->
+<div id="palModal" class="fixed inset-0 z-[100] hidden">
+  <div class="absolute inset-0 bg-black/60" onclick="closePalModal()"></div>
+  <div class="absolute bottom-0 left-0 right-0 glass rounded-t-2xl p-5" style="border-top:1px solid var(--border)">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-sm font-bold" style="color:var(--muted)">Question Palette</h3>
+      <button onclick="closePalModal()" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--card)" aria-label="Close"><i class="fas fa-times text-sm"></i></button>
+    </div>
+    <div id="palGridM" class="grid grid-cols-8 gap-1.5 mb-4"></div>
+    <button onclick="confirmSubmit();closePalModal()" class="w-full px-4 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-amber-500 to-orange-500">
+      <i class="fas fa-paper-plane mr-1"></i><span class="lang-ui" data-bn="জমা দিন ও নম্বর দেখুন" data-en="Submit & Obtain Marks"></span>
+    </button>
+  </div>
+</div>
+
+<!-- ===================== CONFIRM MODAL ===================== -->
+<div id="confirmModal" class="hidden confirm-overlay">
+  <div class="confirm-box anim-fade">
+    <div class="w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center" style="background:rgba(255,176,32,0.15)">
+      <i class="fas fa-exclamation-triangle text-xl" style="color:var(--accent2)"></i>
+    </div>
+    <p id="confirmMsg" class="text-sm mb-6" style="color:var(--fg)"></p>
+    <div class="flex gap-3 justify-center">
+      <button onclick="doCancel()" class="px-6 py-2.5 rounded-xl font-bold text-sm" style="background:var(--card);border:1px solid var(--border);color:var(--muted)">
+        <span class="lang-ui" data-bn="বাতিল" data-en="Cancel"></span>
+      </button>
+      <button onclick="doConfirm()" class="px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-amber-500 to-orange-500">
+        <span class="lang-ui" data-bn="জমা দিন" data-en="Submit"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" style="background:var(--accent);color:#000"></div>
+
+<script>
+// ===================== QUESTIONS DATA (50 questions) =====================
+const QS = [
+{id:1,q_bn:"প্রাসের সঞ্চারপথ কীরূপ?",q_en:"What is the shape of the trajectory of a projectile?",o_bn:["বৃত্তাকার","উপবৃত্তাকার","অধিবৃত্তাকার","সরলরৈখিক"],o_en:["Circular","Elliptical","Parabolic","Linear"],ans:2,
+sol_bn:"প্রাসের উপর কেবল মাধ্যাকর্ষণ বল ক্রিয়া করে (উল্লম্ব নিচে)। অনুভূমিক দিকে ত্বরণ নেই। সঞ্চারপথের সমীকরণ: $y = x\\tan\\alpha - \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$ যা অধিবৃত্ত (Parabola)-এর সমীকরণ।",sol_en:"Only gravity acts on a projectile (vertically downward). No horizontal acceleration. The trajectory equation is: $y = x\\tan\\alpha - \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$, which is the equation of a parabola."},
+
+{id:2,q_bn:"সর্বোচ্চ পাল্লা লাভের জন্য নিক্ষেপ কোণ কত হওয়া উচিত?",q_en:"What should be the angle of projection for maximum range?",o_bn:["30°","45°","60°","90°"],o_en:["30°","45°","60°","90°"],ans:1,
+sol_bn:"পাল্লা $R = \\dfrac{u^2\\sin 2\\alpha}{g}$। $\\sin 2\\alpha$ সর্বোচ্চ = 1 যখন $2\\alpha = 90°$, অর্থাৎ $\\alpha = 45°$।",sol_en:"Range $R = \\dfrac{u^2\\sin 2\\alpha}{g}$. $\\sin 2\\alpha$ is maximum = 1 when $2\\alpha = 90°$, i.e., $\\alpha = 45°$."},
+
+{id:3,q_bn:"u বেগে α কোণে নিক্ষিপ্ত কণার উড্ডয়ন কাল কোনটি?",q_en:"What is the time of flight of a particle projected with velocity u at angle α?",o_bn:["$\\dfrac{u\\sin\\alpha}{g}$","$\\dfrac{2u\\sin\\alpha}{g}$","$\\dfrac{u\\cos\\alpha}{g}$","$\\dfrac{2u\\cos\\alpha}{g}$"],o_en:["$\\dfrac{u\\sin\\alpha}{g}$","$\\dfrac{2u\\sin\\alpha}{g}$","$\\dfrac{u\\cos\\alpha}{g}$","$\\dfrac{2u\\cos\\alpha}{g}$"],ans:1,
+sol_bn:"উড্ডয়ন কাল $T = \\dfrac{2u\\sin\\alpha}{g}$। উপরে ওঠার সময় $= \\dfrac{u\\sin\\alpha}{g}$, নিচে নামার সময়ও সমান। মোট $T = \\dfrac{2u\\sin\\alpha}{g}$।",sol_en:"Time of flight $T = \\dfrac{2u\\sin\\alpha}{g}$. Time to go up $= \\dfrac{u\\sin\\alpha}{g}$, time to come down is the same. Total $T = \\dfrac{2u\\sin\\alpha}{g}$."},
+
+{id:4,q_bn:"প্রাসের সর্বোচ্চ উচ্চতায় কণার বেগ কত?",q_en:"What is the velocity of a projectile at maximum height?",o_bn:["$u$","$u\\cos\\alpha$","$u\\sin\\alpha$","শূন্য"],o_en:["$u$","$u\\cos\\alpha$","$u\\sin\\alpha$","Zero"],ans:1,
+sol_bn:"সর্বোচ্চ উচ্চতায় উল্লম্ব উপাংশ $= 0$। কেবল অনুভূমিক উপাংশ $u\\cos\\alpha$ থাকে। তাই বেগ $= u\\cos\\alpha$।",sol_en:"At maximum height, vertical component = 0. Only horizontal component $u\\cos\\alpha$ remains. So velocity $= u\\cos\\alpha$."},
+
+{id:5,q_bn:"প্রাসের পাল্লা নির্ণায়ক সূত্র কোনটি?",q_en:"Which formula gives the range of a projectile?",o_bn:["$\\dfrac{u^2\\sin^2\\alpha}{2g}$","$\\dfrac{u^2\\sin 2\\alpha}{g}$","$\\dfrac{2u^2\\sin\\alpha}{g}$","$\\dfrac{u^2\\cos^2\\alpha}{2g}$"],o_en:["$\\dfrac{u^2\\sin^2\\alpha}{2g}$","$\\dfrac{u^2\\sin 2\\alpha}{g}$","$\\dfrac{2u^2\\sin\\alpha}{g}$","$\\dfrac{u^2\\cos^2\\alpha}{2g}$"],ans:1,
+sol_bn:"পাল্লা $R = u\\cos\\alpha \\times T = u\\cos\\alpha \\times \\dfrac{2u\\sin\\alpha}{g} = \\dfrac{u^2\\sin 2\\alpha}{g}$।",sol_en:"Range $R = u\\cos\\alpha \\times T = u\\cos\\alpha \\times \\dfrac{2u\\sin\\alpha}{g} = \\dfrac{u^2\\sin 2\\alpha}{g}$."},
+
+{id:6,q_bn:"প্রাসের সর্বোচ্চ উচ্চতা নির্ণায়ক সূত্র কোনটি?",q_en:"Which formula gives the maximum height of a projectile?",o_bn:["$\\dfrac{u^2\\sin^2\\alpha}{2g}$","$\\dfrac{u^2\\sin 2\\alpha}{g}$","$\\dfrac{u^2}{2g}$","$\\dfrac{u^2\\cos^2\\alpha}{2g}$"],o_en:["$\\dfrac{u^2\\sin^2\\alpha}{2g}$","$\\dfrac{u^2\\sin 2\\alpha}{g}$","$\\dfrac{u^2}{2g}$","$\\dfrac{u^2\\cos^2\\alpha}{2g}$"],ans:0,
+sol_bn:"সর্বোচ্চ উচ্চতায় $v_y = 0$। $0 = u^2\\sin^2\\alpha - 2gH$, তাই $H = \\dfrac{u^2\\sin^2\\alpha}{2g}$।",sol_en:"At max height $v_y = 0$. $0 = u^2\\sin^2\\alpha - 2gH$, so $H = \\dfrac{u^2\\sin^2\\alpha}{2g}$."},
+
+{id:7,q_bn:"কোন দুটি নিক্ষেপ কোণের জন্য প্রাসের পাল্লা সমান হয়?",q_en:"For which pair of angles is the range of a projectile equal?",o_bn:["20° ও 70°","30° ও 45°","15° ও 80°","25° ও 55°"],o_en:["20° and 70°","30° and 45°","15° and 80°","25° and 55°"],ans:0,
+sol_bn:"$\\alpha + \\beta = 90°$ হলে পাল্লা সমান। $20° + 70° = 90°$। তাই উত্তর 20° ও 70°।",sol_en:"Range is equal when $\\alpha + \\beta = 90°$. $20° + 70° = 90°$. So the answer is 20° and 70°."},
+
+{id:8,q_bn:"প্রাসের সঞ্চারপথে কণার ত্বরণ কোন দিকে ক্রিয়া করে?",q_en:"In which direction does acceleration act on a projectile?",o_bn:["অনুভূমিক","উল্লম্ব নিচে","স্পর্শক বরাবর","উল্লম্ব উপর"],o_en:["Horizontal","Vertically downward","Along the tangent","Vertically upward"],ans:1,
+sol_bn:"বায়ু প্রতিরোধ উপেক্ষা করলে কেবল মাধ্যাকর্ষণ বল ক্রিয়া করে → ত্বরণ $g$ উল্লম্ব নিচের দিকে।",sol_en:"Neglecting air resistance, only gravity acts → acceleration $g$ directed vertically downward."},
+
+{id:9,q_bn:"45° কোণে নিক্ষিপ্ত প্রাসের পাল্লা ও সর্বোচ্চ উচ্চতার অনুপাত কত?",q_en:"Ratio of range to maximum height at 45° projection?",o_bn:["1:1","2:1","4:1","1:4"],o_en:["1:1","2:1","4:1","1:4"],ans:2,
+sol_bn:"$\\alpha = 45°$ এ $R = \\dfrac{u^2}{g}$, $H = \\dfrac{u^2}{4g}$। $\\dfrac{R}{H} = 4:1$।",sol_en:"At $\\alpha = 45°$: $R = \\dfrac{u^2}{g}$, $H = \\dfrac{u^2}{4g}$. $\\dfrac{R}{H} = 4:1$."},
+
+{id:10,q_bn:"30° ও 60° কোণে একই বেগে নিক্ষিপ্ত প্রাসের সর্বোচ্চ উচ্চতার অনুপাত কত?",q_en:"Ratio of maximum heights at 30° and 60° (same velocity)?",o_bn:["1:2","1:3","2:3","3:1"],o_en:["1:2","1:3","2:3","3:1"],ans:1,
+sol_bn:"$\\dfrac{H_1}{H_2} = \\dfrac{\\sin^2 30°}{\\sin^2 60°} = \\dfrac{1/4}{3/4} = 1:3$।",sol_en:"$\\dfrac{H_1}{H_2} = \\dfrac{\\sin^2 30°}{\\sin^2 60°} = \\dfrac{1/4}{3/4} = 1:3$."},
+
+{id:11,q_bn:"30° ও 60° কোণে একই বেগে নিক্ষিপ্ত প্রাসের পাল্লার অনুপাত কত?",q_en:"Ratio of ranges at 30° and 60° (same velocity)?",o_bn:["1:1","1:√3","√3:1","1:2"],o_en:["1:1","1:√3","√3:1","1:2"],ans:0,
+sol_bn:"$30° + 60° = 90°$, তাই পাল্লা সমান। অনুপাত $= 1:1$।",sol_en:"$30° + 60° = 90°$, so ranges are equal. Ratio $= 1:1$."},
+
+{id:12,q_bn:"প্রাসের সর্বোচ্চ উচ্চতায় পৌঁছাতে সময় কত?",q_en:"Time to reach maximum height?",o_bn:["$\\dfrac{u\\sin\\alpha}{g}$","$\\dfrac{2u\\sin\\alpha}{g}$","$\\dfrac{u\\cos\\alpha}{g}$","$\\dfrac{u}{g}$"],o_en:["$\\dfrac{u\\sin\\alpha}{g}$","$\\dfrac{2u\\sin\\alpha}{g}$","$\\dfrac{u\\cos\\alpha}{g}$","$\\dfrac{u}{g}$"],ans:0,
+sol_bn:"$v = u\\sin\\alpha - gt = 0 \\Rightarrow t = \\dfrac{u\\sin\\alpha}{g}$।",sol_en:"$v = u\\sin\\alpha - gt = 0 \\Rightarrow t = \\dfrac{u\\sin\\alpha}{g}$."},
+
+{id:13,q_bn:"u বেগে α কোণে নিক্ষিপ্ত প্রাসের সঞ্চারপথের সমীকরণ কোনটি?",q_en:"Equation of trajectory of a projectile?",o_bn:["$y = x\\tan\\alpha + \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$","$y = x\\tan\\alpha - \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$","$y = x\\cos\\alpha - \\dfrac{gx^2}{2u^2}$","$y = x\\sin\\alpha - \\dfrac{gx^2}{2u^2\\sin^2\\alpha}$"],o_en:["$y = x\\tan\\alpha + \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$","$y = x\\tan\\alpha - \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$","$y = x\\cos\\alpha - \\dfrac{gx^2}{2u^2}$","$y = x\\sin\\alpha - \\dfrac{gx^2}{2u^2\\sin^2\\alpha}$"],ans:1,
+sol_bn:"$x = u\\cos\\alpha \\cdot t$, $y = u\\sin\\alpha \\cdot t - \\frac{1}{2}gt^2$। $t$ বিলুপ্ত করে $y = x\\tan\\alpha - \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$।",sol_en:"$x = u\\cos\\alpha \\cdot t$, $y = u\\sin\\alpha \\cdot t - \\frac{1}{2}gt^2$. Eliminating $t$: $y = x\\tan\\alpha - \\dfrac{gx^2}{2u^2\\cos^2\\alpha}$."},
+
+{id:14,q_bn:"প্রাসের অনুভূমিক বেগ উপাংশ কোনটি?",q_en:"The horizontal component of projectile velocity is:",o_bn:["$u\\sin\\alpha$","$u\\cos\\alpha$","$u$","ধ্রুবক নয়"],o_en:["$u\\sin\\alpha$","$u\\cos\\alpha$","$u$","Not constant"],ans:1,
+sol_bn:"অনুভূমিক দিকে ত্বরণ নেই, তাই $u\\cos\\alpha$ ধ্রুবক থাকে।",sol_en:"No horizontal acceleration, so $u\\cos\\alpha$ remains constant."},
+
+{id:15,q_bn:"প্রাসের যেকোনো উচ্চতা y-এ বেগের বর্গ কত?",q_en:"Square of velocity at height y for a projectile?",o_bn:["$u^2 - 2gy$","$u^2 + 2gy$","$u^2 - gy$","$2gy - u^2$"],o_en:["$u^2 - 2gy$","$u^2 + 2gy$","$u^2 - gy$","$2gy - u^2$"],ans:0,
+sol_bn:"শক্তি সংরক্ষণ: $\\frac{1}{2}mv^2 + mgy = \\frac{1}{2}mu^2 \\Rightarrow v^2 = u^2 - 2gy$।",sol_en:"Energy conservation: $\\frac{1}{2}mv^2 + mgy = \\frac{1}{2}mu^2 \\Rightarrow v^2 = u^2 - 2gy$."},
+
+{id:16,q_bn:"20 m/s বেগে 45° কোণে নিক্ষিপ্ত কণার পাল্লা কত? (g = 10 m/s²)",q_en:"Range at 45° with velocity 20 m/s? (g = 10 m/s²)",o_bn:["20 m","40 m","80 m","10 m"],o_en:["20 m","40 m","80 m","10 m"],ans:1,
+sol_bn:"$R = \\dfrac{u^2\\sin 2\\alpha}{g} = \\dfrac{400 \\times 1}{10} = 40$ m।",sol_en:"$R = \\dfrac{u^2\\sin 2\\alpha}{g} = \\dfrac{400 \\times 1}{10} = 40$ m."},
+
+{id:17,q_bn:"20 m/s বেগে 45° কোণে নিক্ষিপ্ত কণার সর্বোচ্চ উচ্চতা কত? (g = 10 m/s²)",q_en:"Maximum height at 45° with velocity 20 m/s? (g = 10 m/s²)",o_bn:["5 m","10 m","20 m","40 m"],o_en:["5 m","10 m","20 m","40 m"],ans:1,
+sol_bn:"$H = \\dfrac{u^2\\sin^2\\alpha}{2g} = \\dfrac{400 \\times 0.5}{20} = 10$ m।",sol_en:"$H = \\dfrac{u^2\\sin^2\\alpha}{2g} = \\dfrac{400 \\times 0.5}{20} = 10$ m."},
+
+{id:18,q_bn:"20 m/s বেগে 45° কোণে নিক্ষিপ্ত কণার উড্ডয়ন কাল কত? (g = 10 m/s²)",q_en:"Time of flight at 45° with velocity 20 m/s? (g = 10 m/s²)",o_bn:["2 s","2√2 s","4 s","√2 s"],o_en:["2 s","2√2 s","4 s","√2 s"],ans:1,
+sol_bn:"$T = \\dfrac{2u\\sin\\alpha}{g} = \\dfrac{2 \\times 20 \\times \\frac{\\sqrt{2}}{2}}{10} = 2\\sqrt{2}$ s।",sol_en:"$T = \\dfrac{2u\\sin\\alpha}{g} = \\dfrac{2 \\times 20 \\times \\frac{\\sqrt{2}}{2}}{10} = 2\\sqrt{2}$ s."},
+
+{id:19,q_bn:"প্রাসের সর্বোচ্চ উচ্চতায় বেগের দিক কোন দিকে?",q_en:"Direction of velocity at maximum height?",o_bn:["উল্লম্ব উপর","উল্লম্ব নিচে","অনুভূমিক","নির্দেশ করা যায় না"],o_en:["Vertically upward","Vertically downward","Horizontal","Cannot determine"],ans:2,
+sol_bn:"সর্বোচ্চ উচ্চতায় উল্লম্ব বেগ $= 0$, কেবল অনুভূমিক বেগ $u\\cos\\alpha$ থাকে। তাই দিক অনুভূমিক।",sol_en:"At max height, vertical velocity $= 0$, only horizontal $u\\cos\\alpha$ remains. Direction is horizontal."},
+
+{id:20,q_bn:"দুটি বেগ 3 ও 4 একক পরস্পর লম্বভাবে ক্রিয়া করলে লব্ধি বেগ কত?",q_en:"Resultant of perpendicular velocities 3 and 4?",o_bn:["5 একক","7 একক","1 একক","√7 একক"],o_en:["5 units","7 units","1 unit","√7 units"],ans:0,
+sol_bn:"$R = \\sqrt{3^2 + 4^2} = \\sqrt{9+16} = \\sqrt{25} = 5$ একক।",sol_en:"$R = \\sqrt{3^2 + 4^2} = \\sqrt{9+16} = \\sqrt{25} = 5$ units."},
+
+{id:21,q_bn:"দুটি সমান বেগ v-এর মধ্যবর্তী কোণ 60° হলে লব্ধি বেগ কত?",q_en:"Resultant of two equal velocities v at 60°?",o_bn:["$v$","$v\\sqrt{2}$","$v\\sqrt{3}$","$2v$"],o_en:["$v$","$v\\sqrt{2}$","$v\\sqrt{3}$","$2v$"],ans:2,
+sol_bn:"$R = \\sqrt{v^2+v^2+2v^2\\cos 60°} = \\sqrt{2v^2+v^2} = v\\sqrt{3}$।",sol_en:"$R = \\sqrt{v^2+v^2+2v^2\\cos 60°} = \\sqrt{2v^2+v^2} = v\\sqrt{3}$."},
+
+{id:22,q_bn:"দুটি সমান বেগ v-এর মধ্যবর্তী কোণ 120° হলে লব্ধি বেগ কত?",q_en:"Resultant of two equal velocities v at 120°?",o_bn:["$v$","$2v$","$v\\sqrt{2}$","$v\\sqrt{3}$"],o_en:["$v$","$2v$","$v\\sqrt{2}$","$v\\sqrt{3}$"],ans:0,
+sol_bn:"$R = \\sqrt{v^2+v^2+2v^2\\cos 120°} = \\sqrt{2v^2-v^2} = v$।",sol_en:"$R = \\sqrt{v^2+v^2+2v^2\\cos 120°} = \\sqrt{2v^2-v^2} = v$."},
+
+{id:23,q_bn:"প্রাসের অবতরণ বিন্দুতে বেগের দিক অনুভূমিকের সাথে কত কোণ তৈরি করে?",q_en:"Angle of velocity with horizontal at landing point?",o_bn:["$\\alpha$","$90°-\\alpha$","$90°+\\alpha$","$0°$"],o_en:["$\\alpha$","$90°-\\alpha$","$90°+\\alpha$","$0°$"],ans:0,
+sol_bn:"অবতরণ বিন্দুতে $v_x = u\\cos\\alpha$, $v_y = -u\\sin\\alpha$। $\\tan\\theta = \\dfrac{u\\sin\\alpha}{u\\cos\\alpha} = \\tan\\alpha$, তাই $\\theta = \\alpha$।",sol_en:"At landing: $v_x = u\\cos\\alpha$, $v_y = -u\\sin\\alpha$. $\\tan\\theta = \\dfrac{u\\sin\\alpha}{u\\cos\\alpha} = \\tan\\alpha$, so $\\theta = \\alpha$."},
+
+{id:24,q_bn:"নিক্ষেপ বেগ দ্বিগুণ করলে পাল্লা কত গুণ হবে?",q_en:"If projection velocity is doubled, range becomes how many times?",o_bn:["2 গুণ","4 গুণ","8 গুণ","অপরিবর্তিত"],o_en:["2 times","4 times","8 times","Unchanged"],ans:1,
+sol_bn:"$R \\propto u^2$। $u' = 2u$ হলে $R' = \\dfrac{(2u)^2\\sin 2\\alpha}{g} = 4R$।",sol_en:"$R \\propto u^2$. If $u' = 2u$: $R' = \\dfrac{(2u)^2\\sin 2\\alpha}{g} = 4R$."},
+
+{id:25,q_bn:"নিক্ষেপ বেগ দ্বিগুণ করলে সর্বোচ্চ উচ্চতা কত গুণ হবে?",q_en:"If projection velocity is doubled, max height becomes how many times?",o_bn:["2 গুণ","4 গুণ","8 গুণ","16 গুণ"],o_en:["2 times","4 times","8 times","16 times"],ans:1,
+sol_bn:"$H \\propto u^2$। $u' = 2u$ হলে $H' = \\dfrac{(2u)^2\\sin^2\\alpha}{2g} = 4H$।",sol_en:"$H \\propto u^2$. If $u' = 2u$: $H' = \\dfrac{(2u)^2\\sin^2\\alpha}{2g} = 4H$."},
+
+{id:26,q_bn:"নিক্ষেপ কোণ দ্বিগুণ করলে পাল্লা কী হবে (নতুন কোণ < 45°)?",q_en:"If projection angle is doubled (new angle < 45°), range becomes?",o_bn:["দ্বিগুণ","চার গুণ","অপরিবর্তিত","নির্ধারণ করা যায় না"],o_en:["Doubled","Four times","Unchanged","Cannot be determined"],ans:3,
+sol_bn:"$R' = \\dfrac{u^2\\sin 4\\alpha}{g}$। $\\sin 4\\alpha$ এর মান $\\alpha$-এর উপর নির্ভর করে বাড়তে বা কমতে পারে।",sol_en:"$R' = \\dfrac{u^2\\sin 4\\alpha}{g}$. $\\sin 4\\alpha$ can increase or decrease depending on $\\alpha$."},
+
+{id:27,q_bn:"980 cm/s বেগে 30° কোণে নিক্ষিপ্ত প্রাসের পাল্লা কত? (g = 980 cm/s²)",q_en:"Range at 30° with velocity 980 cm/s? (g = 980 cm/s²)",o_bn:["490√3 cm","980 cm","490 cm","980√3 cm"],o_en:["490√3 cm","980 cm","490 cm","980√3 cm"],ans:0,
+sol_bn:"$R = \\dfrac{980^2 \\times \\sin 60°}{980} = 980 \\times \\dfrac{\\sqrt{3}}{2} = 490\\sqrt{3}$ cm।",sol_en:"$R = \\dfrac{980^2 \\times \\sin 60°}{980} = 980 \\times \\dfrac{\\sqrt{3}}{2} = 490\\sqrt{3}$ cm."},
+
+{id:28,q_bn:"980 cm/s বেগে 30° কোণে নিক্ষিপ্ত প্রাসের সর্বোচ্চ উচ্চতা কত? (g = 980 cm/s²)",q_en:"Max height at 30° with velocity 980 cm/s? (g = 980 cm/s²)",o_bn:["122.5 cm","245 cm","490 cm","980 cm"],o_en:["122.5 cm","245 cm","490 cm","980 cm"],ans:0,
+sol_bn:"$H = \\dfrac{980^2 \\times \\sin^2 30°}{2 \\times 980} = \\dfrac{980 \\times 0.25}{2} = 122.5$ cm।",sol_en:"$H = \\dfrac{980^2 \\times \\sin^2 30°}{2 \\times 980} = \\dfrac{980 \\times 0.25}{2} = 122.5$ cm."},
+
+{id:29,q_bn:"980 cm/s বেগে 30° কোণে নিক্ষিপ্ত প্রাসের উড্ডয়ন কাল কত? (g = 980 cm/s²)",q_en:"Time of flight at 30° with velocity 980 cm/s? (g = 980 cm/s²)",o_bn:["0.5 s","1 s","2 s","√3 s"],o_en:["0.5 s","1 s","2 s","√3 s"],ans:1,
+sol_bn:"$T = \\dfrac{2 \\times 980 \\times \\sin 30°}{980} = 2 \\times 0.5 = 1$ s।",sol_en:"$T = \\dfrac{2 \\times 980 \\times \\sin 30°}{980} = 2 \\times 0.5 = 1$ s."},
+
+{id:30,q_bn:"5 ও 12 একক বেগ পরস্পর লম্বভাবে ক্রিয়া করলে লব্ধি কত?",q_en:"Resultant of perpendicular velocities 5 and 12?",o_bn:["13 একক","17 একক","7 একক","8.5 একক"],o_en:["13 units","17 units","7 units","8.5 units"],ans:0,
+sol_bn:"$R = \\sqrt{25+144} = \\sqrt{169} = 13$ একক।",sol_en:"$R = \\sqrt{25+144} = \\sqrt{169} = 13$ units."},
+
+{id:31,q_bn:"কোন কোণে দুটি বেগের লব্ধি সর্বনিম্ন হয়?",q_en:"At what angle between two velocities is the resultant minimum?",o_bn:["0°","60°","90°","180°"],o_en:["0°","60°","90°","180°"],ans:3,
+sol_bn:"$\\cos\\theta$ সর্বনিম্ন $= -1$ যখন $\\theta = 180°$। তখন $R = |P-Q|$ সর্বনিম্ন।",sol_en:"$\\cos\\theta$ minimum $= -1$ when $\\theta = 180°$. Then $R = |P-Q|$ is minimum."},
+
+{id:32,q_bn:"সর্বোচ্চ উচ্চতার অর্ধেক উচ্চতায় বেগের বর্গ কত?",q_en:"Square of velocity at half the maximum height?",o_bn:["$u^2 - gH$","$u^2 - 2gH$","$u^2 + gH$","$2gH - u^2$"],o_en:["$u^2 - gH$","$u^2 - 2gH$","$u^2 + gH$","$2gH - u^2$"],ans:0,
+sol_bn:"$H/2$ উচ্চতায় $v^2 = u^2 - 2g \\cdot \\frac{H}{2} = u^2 - gH$।",sol_en:"At height $H/2$: $v^2 = u^2 - 2g \\cdot \\frac{H}{2} = u^2 - gH$."},
+
+{id:33,q_bn:"u বেগে নিক্ষিপ্ত প্রাসের সর্বোচ্চ পাল্লা কত?",q_en:"Maximum range of a projectile with velocity u?",o_bn:["$\\dfrac{u^2}{g}$","$\\dfrac{u^2}{2g}$","$\\dfrac{2u^2}{g}$","$\\dfrac{u^2}{4g}$"],o_en:["$\\dfrac{u^2}{g}$","$\\dfrac{u^2}{2g}$","$\\dfrac{2u^2}{g}$","$\\dfrac{u^2}{4g}$"],ans:0,
+sol_bn:"$\\alpha = 45°$ এ $R_{max} = \\dfrac{u^2\\sin 90°}{g} = \\dfrac{u^2}{g}$।",sol_en:"At $\\alpha = 45°$: $R_{max} = \\dfrac{u^2\\sin 90°}{g} = \\dfrac{u^2}{g}$."},
+
+{id:34,q_bn:"100 m/s বেগে 30° কোণে নিক্ষিপ্ত কণার অনুভূমিক উপাংশ কত?",q_en:"Horizontal component at 30° with velocity 100 m/s?",o_bn:["50 m/s","50√3 m/s","100 m/s","25 m/s"],o_en:["50 m/s","50√3 m/s","100 m/s","25 m/s"],ans:1,
+sol_bn:"$v_x = u\\cos 30° = 100 \\times \\dfrac{\\sqrt{3}}{2} = 50\\sqrt{3}$ m/s।",sol_en:"$v_x = u\\cos 30° = 100 \\times \\dfrac{\\sqrt{3}}{2} = 50\\sqrt{3}$ m/s."},
+
+{id:35,q_bn:"100 m/s বেগে 30° কোণে নিক্ষিপ্ত কণার উল্লম্ব উপাংশ কত?",q_en:"Vertical component at 30° with velocity 100 m/s?",o_bn:["50 m/s","50√3 m/s","100 m/s","25 m/s"],o_en:["50 m/s","50√3 m/s","100 m/s","25 m/s"],ans:0,
+sol_bn:"$v_y = u\\sin 30° = 100 \\times \\frac{1}{2} = 50$ m/s।",sol_en:"$v_y = u\\sin 30° = 100 \\times \\frac{1}{2} = 50$ m/s."},
+
+{id:36,q_bn:"$\\dfrac{R}{H} = \\dfrac{4}{\\tan\\alpha}$ সম্পর্কটি কি সঠিক?",q_en:"Is the relation $\\dfrac{R}{H} = \\dfrac{4}{\\tan\\alpha}$ correct?",o_bn:["হ্যাঁ","না, $\\dfrac{R}{H} = 4\\tan\\alpha$","না, $\\dfrac{R}{H} = \\dfrac{\\tan\\alpha}{4}$","না, $\\dfrac{R}{H} = 2\\tan\\alpha$"],o_en:["Yes","No, $\\dfrac{R}{H} = 4\\tan\\alpha$","No, $\\dfrac{R}{H} = \\dfrac{\\tan\\alpha}{4}$","No, $\\dfrac{R}{H} = 2\\tan\\alpha$"],ans:0,
+sol_bn:"$\\dfrac{R}{H} = \\dfrac{2\\sin 2\\alpha}{\\sin^2\\alpha} = \\dfrac{4\\sin\\alpha\\cos\\alpha}{\\sin^2\\alpha} = \\dfrac{4\\cos\\alpha}{\\sin\\alpha} = \\dfrac{4}{\\tan\\alpha}$। সঠিক।",sol_en:"$\\dfrac{R}{H} = \\dfrac{2\\sin 2\\alpha}{\\sin^2\\alpha} = \\dfrac{4\\sin\\alpha\\cos\\alpha}{\\sin^2\\alpha} = \\dfrac{4\\cos\\alpha}{\\sin\\alpha} = \\dfrac{4}{\\tan\\alpha}$. Correct."},
+
+{id:37,q_bn:"পাল্লা = সর্বোচ্চ উচ্চতা হলে $\\tan\\alpha$ এর মান কত?",q_en:"If range = maximum height, what is $\\tan\\alpha$?",o_bn:["2","4","1/4","1"],o_en:["2","4","1/4","1"],ans:1,
+sol_bn:"$R = H \\Rightarrow \\dfrac{u^2\\sin 2\\alpha}{g} = \\dfrac{u^2\\sin^2\\alpha}{2g} \\Rightarrow 4\\cos\\alpha = \\sin\\alpha \\Rightarrow \\tan\\alpha = 4$।",sol_en:"$R = H \\Rightarrow \\dfrac{u^2\\sin 2\\alpha}{g} = \\dfrac{u^2\\sin^2\\alpha}{2g} \\Rightarrow 4\\cos\\alpha = \\sin\\alpha \\Rightarrow \\tan\\alpha = 4$."},
+
+{id:38,q_bn:"সর্বোচ্চ উচ্চতায় গতিশক্তি ও প্রাথমিক গতিশক্তির অনুপাত কত?",q_en:"Ratio of KE at max height to initial KE?",o_bn:["$\\cos^2\\theta$","$\\sin^2\\theta$","1","1/2"],o_en:["$\\cos^2\\theta$","$\\sin^2\\theta$","1","1/2"],ans:0,
+sol_bn:"সর্বোচ্চ উচ্চতায় বেগ $= u\\cos\\theta$। $\\dfrac{KE}{KE_0} = \\dfrac{\\frac{1}{2}mu^2\\cos^2\\theta}{\\frac{1}{2}mu^2} = \\cos^2\\theta$।",sol_en:"At max height velocity $= u\\cos\\theta$. $\\dfrac{KE}{KE_0} = \\dfrac{\\frac{1}{2}mu^2\\cos^2\\theta}{\\frac{1}{2}mu^2} = \\cos^2\\theta$."},
+
+{id:39,q_bn:"কোণীয় বেগ ω ও ব্যাসার্ধ r হলে রৈখিক বেগ কত?",q_en:"Linear velocity given angular velocity ω and radius r?",o_bn:["$\\dfrac{\\omega}{r}$","$\\omega r$","$\\dfrac{r}{\\omega}$","$\\omega^2 r$"],o_en:["$\\dfrac{\\omega}{r}$","$\\omega r$","$\\dfrac{r}{\\omega}$","$\\omega^2 r$"],ans:1,
+sol_bn:"রৈখিক বেগ $v = \\omega r$। এটি বৃত্তীয় গতির মৌলিক সম্পর্ক।",sol_en:"Linear velocity $v = \\omega r$. This is a fundamental relation of circular motion."},
+
+{id:40,q_bn:"60° কোণে নিক্ষিপ্ত প্রাসের সর্বোচ্চ উচ্চতায় KE ও PE এর অনুপাত কত?",q_en:"Ratio of KE to PE at max height for 60° projection?",o_bn:["1:3","1:1","3:1","1:2"],o_en:["1:3","1:1","3:1","1:2"],ans:0,
+sol_bn:"$v = u\\cos 60° = u/2$। $KE = \\frac{mu^2}{8}$, $PE = mgH = \\frac{3mu^2}{8}$। অনুপাত $= 1:3$।",sol_en:"$v = u\\cos 60° = u/2$. $KE = \\frac{mu^2}{8}$, $PE = mgH = \\frac{3mu^2}{8}$. Ratio $= 1:3$."},
+
+{id:41,q_bn:"প্রাসের সর্বোচ্চ বিন্দুতে বক্রতার ব্যাসার্ধ কত?",q_en:"Radius of curvature at the highest point?",o_bn:["$\\dfrac{u^2\\cos^2\\alpha}{g}$","$\\dfrac{u^2}{g}$","$\\dfrac{u^2\\sin^2\\alpha}{g}$","$\\dfrac{u^2}{g\\cos\\alpha}$"],o_en:["$\\dfrac{u^2\\cos^2\\alpha}{g}$","$\\dfrac{u^2}{g}$","$\\dfrac{u^2\\sin^2\\alpha}{g}$","$\\dfrac{u^2}{g\\cos\\alpha}$"],ans:0,
+sol_bn:"$\\dfrac{v^2}{R} = g \\Rightarrow R = \\dfrac{v^2}{g} = \\dfrac{u^2\\cos^2\\alpha}{g}$।",sol_en:"$\\dfrac{v^2}{R} = g \\Rightarrow R = \\dfrac{v^2}{g} = \\dfrac{u^2\\cos^2\\alpha}{g}$."},
+
+{id:42,q_bn:"দুটি বেগ P ও Q-এর লব্ধি R হলে $R^2$ = ?",q_en:"If R is resultant of P and Q, then $R^2$ = ?",o_bn:["$P^2+Q^2+2PQ\\cos\\theta$","$P^2+Q^2-2PQ\\cos\\theta$","$P^2+Q^2$","$(P+Q)^2$"],o_en:["$P^2+Q^2+2PQ\\cos\\theta$","$P^2+Q^2-2PQ\\cos\\theta$","$P^2+Q^2$","$(P+Q)^2$"],ans:0,
+sol_bn:"সমবায় বিধান: $R^2 = P^2+Q^2+2PQ\\cos\\theta$।",sol_en:"Parallelogram law: $R^2 = P^2+Q^2+2PQ\\cos\\theta$."},
+
+{id:43,q_bn:"10 m/s বেগে 60° কোণে নিক্ষিপ্ত কণার পাল্লা কত? (g = 10 m/s²)",q_en:"Range at 60° with velocity 10 m/s? (g = 10 m/s²)",o_bn:["5√3 m","10√3 m","5 m","10 m"],o_en:["5√3 m","10√3 m","5 m","10 m"],ans:0,
+sol_bn:"$R = \\dfrac{100 \\times \\sin 120°}{10} = 10 \\times \\dfrac{\\sqrt{3}}{2} = 5\\sqrt{3}$ m।",sol_en:"$R = \\dfrac{100 \\times \\sin 120°}{10} = 10 \\times \\dfrac{\\sqrt{3}}{2} = 5\\sqrt{3}$ m."},
+
+{id:44,q_bn:"সর্বোচ্চ উচ্চতার অর্ধেক উচ্চতায় বেগ কত?",q_en:"Velocity at half the maximum height?",o_bn:["$\\sqrt{u^2-gH}$","$\\sqrt{u^2-2gH}$","$u$","$\\sqrt{u^2+gH}$"],o_en:["$\\sqrt{u^2-gH}$","$\\sqrt{u^2-2gH}$","$u$","$\\sqrt{u^2+gH}$"],ans:0,
+sol_bn:"$H/2$ উচ্চতায় $v^2 = u^2 - 2g \\cdot \\frac{H}{2} = u^2 - gH$। $v = \\sqrt{u^2-gH}$।",sol_en:"At height $H/2$: $v^2 = u^2 - 2g \\cdot \\frac{H}{2} = u^2 - gH$. $v = \\sqrt{u^2-gH}$."},
+
+{id:45,q_bn:"নিক্ষেপ কোণ $(90°-\\alpha)$ হলে পাল্লা কত হবে?",q_en:"Range when projection angle is $(90°-\\alpha)$?",o_bn:["$R$","$2R$","$R/2$","$4R$"],o_en:["$R$","$2R$","$R/2$","$4R$"],ans:0,
+sol_bn:"$\\sin 2(90°-\\alpha) = \\sin(180°-2\\alpha) = \\sin 2\\alpha$। তাই পাল্লা অপরিবর্তিত $= R$।",sol_en:"$\\sin 2(90°-\\alpha) = \\sin(180°-2\\alpha) = \\sin 2\\alpha$. So range is unchanged $= R$."},
+
+{id:46,q_bn:"98 m/s বেগে 45° কোণে নিক্ষিপ্ত প্রাসের পাল্লা কত? (g = 9.8 m/s²)",q_en:"Range at 45° with velocity 98 m/s? (g = 9.8 m/s²)",o_bn:["490 m","980 m","196 m","245 m"],o_en:["490 m","980 m","196 m","245 m"],ans:1,
+sol_bn:"$R = \\dfrac{98^2 \\times 1}{9.8} = \\dfrac{9604}{9.8} = 980$ m।",sol_en:"$R = \\dfrac{98^2 \\times 1}{9.8} = \\dfrac{9604}{9.8} = 980$ m."},
+
+{id:47,q_bn:"98 m/s বেগে 45° কোণে নিক্ষিপ্ত প্রাসের সর্বোচ্চ উচ্চতা কত? (g = 9.8 m/s²)",q_en:"Max height at 45° with velocity 98 m/s? (g = 9.8 m/s²)",o_bn:["245 m","490 m","980 m","122.5 m"],o_en:["245 m","490 m","980 m","122.5 m"],ans:0,
+sol_bn:"$H = \\dfrac{98^2 \\times 0.5}{2 \\times 9.8} = \\dfrac{4802}{19.6} = 245$ m।",sol_en:"$H = \\dfrac{98^2 \\times 0.5}{2 \\times 9.8} = \\dfrac{4802}{19.6} = 245$ m."},
+
+{id:48,q_bn:"দুটি সমান বেগের লব্ধি তাদের প্রত্যেকটির সমান হতে হলে মধ্যবর্তী কোণ কত?",q_en:"Angle between two equal velocities so that resultant equals each?",o_bn:["0°","60°","90°","120°"],o_en:["0°","60°","90°","120°"],ans:3,
+sol_bn:"$v^2 = 2v^2 + 2v^2\\cos\\theta \\Rightarrow \\cos\\theta = -\\frac{1}{2} \\Rightarrow \\theta = 120°$।",sol_en:"$v^2 = 2v^2 + 2v^2\\cos\\theta \\Rightarrow \\cos\\theta = -\\frac{1}{2} \\Rightarrow \\theta = 120°$."},
+
+{id:49,q_bn:"45° কোণে নিক্ষিপ্ত প্রাসের পাল্লা সর্বোচ্চ উচ্চতার কত গুণ?",q_en:"How many times is range compared to max height at 45°?",o_bn:["2 গুণ","3 গুণ","4 গুণ","8 গুণ"],o_en:["2 times","3 times","4 times","8 times"],ans:2,
+sol_bn:"$\\dfrac{R}{H} = \\dfrac{4}{\\tan 45°} = 4$। পাল্লা সর্বোচ্চ উচ্চতার 4 গুণ।",sol_en:"$\\dfrac{R}{H} = \\dfrac{4}{\\tan 45°} = 4$. Range is 4 times max height."},
+
+{id:50,q_bn:"6 ও 8 একক বেগের মধ্যবর্তী কোণ 60° হলে লব্ধি বেগ কত?",q_en:"Resultant of velocities 6 and 8 at angle 60°?",o_bn:["$2\\sqrt{37}$","$2\\sqrt{31}$","10","14"],o_en:["$2\\sqrt{37}$","$2\\sqrt{31}$","10","14"],ans:0,
+sol_bn:"$R^2 = 36+64+2(6)(8)\\cos 60° = 36+64+48 = 148 = 4 \\times 37$। $R = 2\\sqrt{37}$।",sol_en:"$R^2 = 36+64+2(6)(8)\\cos 60° = 36+64+48 = 148 = 4 \\times 37$. $R = 2\\sqrt{37}$."}
+];
+
+// ===================== STATE =====================
+let lang = 'bn';
+let userAns = new Array(50).fill(-1);
+let submitted = false;
+let timerID = null;
+let timeLeft = 50 * 60;
+
+// ===================== LANGUAGE SWITCHING =====================
+function chooseLang(l) {
+  lang = l;
+  // Update lang buttons
+  const bnBtn = document.getElementById('btnLangBn');
+  const enBtn = document.getElementById('btnLangEn');
+  if (l === 'bn') {
+    bnBtn.classList.add('active');
+    enBtn.classList.remove('active');
+    document.getElementById('langLabel').textContent = 'বাংলা ভার্সন';
+  } else {
+    enBtn.classList.add('active');
+    bnBtn.classList.remove('active');
+    document.getElementById('langLabel').textContent = 'English Version';
+  }
+  // Update all lang-ui elements on landing
+  updateLangUI();
+}
+
+function updateLangUI() {
+  document.querySelectorAll('.lang-ui').forEach(el => {
+    const bn = el.getAttribute('data-bn');
+    const en = el.getAttribute('data-en');
+    if (bn && en) el.textContent = lang === 'bn' ? bn : en;
+  });
+}
+
+// ===================== NAVIGATION =====================
+function goTo(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ===================== START EXAM =====================
+function startExam() {
+  userAns = new Array(50).fill(-1);
+  submitted = false;
+  timeLeft = 50 * 60;
+  goTo('secExam');
+  renderAll();
+  startTimer();
+  showToast(lang === 'bn' ? 'পরীক্ষা শুরু হয়েছে! শুভকামনা!' : 'Exam started! Best of luck!');
+}
+
+function retakeExam() {
+  goTo('secLanding');
+  updateLangUI();
+}
+
+// ===================== RENDER QUESTIONS =====================
+function renderAll() {
+  renderQuestions();
+  renderPalette();
+  updateProgress();
+  updateLangUI();
+}
+
+function renderQuestions() {
+  const c = document.getElementById('qList');
+  const pre = lang === 'bn' ? ['ক.','খ.','গ.','ঘ.'] : ['(a)','(b)','(c)','(d)'];
+  let h = '';
+  QS.forEach((q, i) => {
+    const qt = lang === 'bn' ? q.q_bn : q.q_en;
+    const ops = lang === 'bn' ? q.o_bn : q.o_en;
+    h += `<div id="qc${i}" class="q-card glass rounded-xl p-4 md:p-5 mb-3" style="animation:fadeUp 0.4s ease ${i*20}ms both">
+      <div class="flex items-start gap-3 mb-3">
+        <span class="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold" style="background:rgba(0,229,160,0.15);color:var(--accent)">${i+1}</span>
+        <p class="text-sm md:text-base leading-relaxed font-${lang==='bn'?'bn':'en'}">${qt}</p>
+      </div>
+      <div class="space-y-2 ml-10">
+        ${ops.map((o, j) => `<div class="opt-btn rounded-lg px-3 py-2.5 text-sm border flex items-center gap-2.5 ${userAns[i]===j?'selected':''}" style="border-color:${userAns[i]===j?'var(--accent)':'var(--border)'}" onclick="pickOpt(${i},${j})" id="o${i}_${j}">
+          <span class="opt-badge flex-shrink-0 w-6 h-6 rounded flex items-center justify-center text-[11px] font-bold" style="background:${userAns[i]===j?'var(--accent)':'var(--border)'};color:${userAns[i]===j?'#000':'var(--fg)'}">${pre[j]}</span>
+          <span class="font-${lang==='bn'?'bn':'en'}">${o}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  c.innerHTML = h;
+  renderMathInElement(c, {delimiters:[{left:'$',right:'$',display:false},{left:'$$',right:'$$',display:true}],throwOnError:false});
+}
+
+// ===================== PICK OPTION =====================
+function pickOpt(qi, oi) {
+  if (submitted) return;
+  userAns[qi] = oi;
+  // Update card visuals
+  const card = document.getElementById(`qc${qi}`);
+  card.classList.add('answered');
+  for (let j = 0; j < 4; j++) {
+    const btn = document.getElementById(`o${qi}_${j}`);
+    const badge = btn.querySelector('.opt-badge');
+    if (j === oi) {
+      btn.classList.add('selected');
+      btn.style.borderColor = 'var(--accent)';
+      badge.style.background = 'var(--accent)';
+      badge.style.color = '#000';
+    } else {
+      btn.classList.remove('selected');
+      btn.style.borderColor = 'var(--border)';
+      badge.style.background = 'var(--border)';
+      badge.style.color = 'var(--fg)';
+    }
+  }
+  updateProgress();
+  renderPalette();
+}
+
+function updateProgress() {
+  const done = userAns.filter(a => a !== -1).length;
+  document.getElementById('cntDone').textContent = done;
+  document.getElementById('cntDoneM').textContent = done;
+  document.getElementById('progressBar').style.width = `${(done/50)*100}%`;
+}
+
+// ===================== PALETTE =====================
+function renderPalette() {
+  const mkGrid = () => {
+    let h = '';
+    for (let i = 0; i < 50; i++) {
+      let cls = 'pal-item';
+      if (submitted) {
+        if (userAns[i] === -1) {}
+        else if (userAns[i] === QS[i].ans) cls += ' pal-ok';
+        else cls += ' pal-no';
+      } else {
+        if (userAns[i] !== -1) cls += ' pal-done';
+      }
+      h += `<div class="${cls}" onclick="jumpQ(${i})">${i+1}</div>`;
+    }
+    return h;
+  };
+  document.getElementById('palGrid').innerHTML = mkGrid();
+  document.getElementById('palGridM').innerHTML = mkGrid();
+}
+
+function jumpQ(i) {
+  const el = document.getElementById(`qc${i}`);
+  if (el) {
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.style.boxShadow = '0 0 0 2px var(--accent2)';
+    setTimeout(() => el.style.boxShadow = '', 1200);
+  }
+  closePalModal();
+}
+
+function openPalModal() { document.getElementById('palModal').classList.remove('hidden'); }
+function closePalModal() { document.getElementById('palModal').classList.add('hidden'); }
+
+// ===================== TIMER =====================
+function startTimer() {
+  if (timerID) clearInterval(timerID);
+  showTimer();
+  timerID = setInterval(() => {
+    timeLeft--;
+    if (timeLeft <= 0) { timeLeft = 0; clearInterval(timerID); doSubmit(); }
+    showTimer();
+  }, 1000);
+}
+
+function showTimer() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  document.getElementById('timerText').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const box = document.getElementById('timerBox');
+  if (timeLeft <= 300) box.classList.add('timer-danger');
+  else if (timeLeft <= 600) box.style.color = 'var(--accent2)';
+}
+
+// ===================== SUBMIT =====================
+let confirmCallback = null;
+
+function confirmSubmit() {
+  const unanswered = userAns.filter(a => a === -1).length;
+  const msg = lang === 'bn'
+    ? `আপনি এখনো ${unanswered}টি প্রশ্নের উত্তর দেননি। আপনি কি নিশ্চিতভাবে জমা দিতে চান?`
+    : `You have ${unanswered} unanswered questions. Are you sure you want to submit?`;
+  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmModal').classList.remove('hidden');
+  updateLangUI();
+  confirmCallback = doSubmit;
+}
+
+function doConfirm() {
+  document.getElementById('confirmModal').classList.add('hidden');
+  if (confirmCallback) confirmCallback();
+  confirmCallback = null;
+}
+
+function doCancel() {
+  document.getElementById('confirmModal').classList.add('hidden');
+  confirmCallback = null;
+}
+
+function doSubmit() {
+  if (submitted) return;
+  submitted = true;
+  if (timerID) clearInterval(timerID);
+
+  let correct = 0, wrong = 0, skip = 0;
+  userAns.forEach((a, i) => {
+    if (a === -1) skip++;
+    else if (a === QS[i].ans) correct++;
+    else wrong++;
+  });
+
+  // Mark on question cards
+  QS.forEach((q, i) => {
+    const card = document.getElementById(`qc${i}`);
+    for (let j = 0; j < 4; j++) {
+      const btn = document.getElementById(`o${i}_${j}`);
+      btn.style.cursor = 'default';
+      if (j === q.ans) { btn.classList.add('correct-mark'); }
+      if (userAns[i] === j && j !== q.ans) { btn.classList.add('wrong-mark'); }
+    }
+    if (userAns[i] !== -1) {
+      card.classList.add(userAns[i] === q.ans ? 'review-correct' : 'review-wrong');
+    }
+  });
+  renderPalette();
+  setTimeout(() => showResult(correct, wrong, skip), 600);
+}
+
+// ===================== RESULT =====================
+function showResult(correct, wrong, skip) {
+  goTo('secResult');
+  updateLangUI();
+  const pct = (correct / 50) * 100;
+  const icon = document.getElementById('resIcon');
+  const title = document.getElementById('resTitle');
+  const sub = document.getElementById('resSub');
+
+  if (pct >= 80) {
+    icon.innerHTML = '<i class="fas fa-trophy" style="color:var(--accent2)"></i>';
+    icon.style.background = 'rgba(255,176,32,0.12)';
+    title.textContent = lang === 'bn' ? 'অসাধারণ ফলাফল!' : 'Outstanding Result!';
+    title.style.color = 'var(--accent2)';
+  } else if (pct >= 50) {
+    icon.innerHTML = '<i class="fas fa-thumbs-up" style="color:var(--correct)"></i>';
+    icon.style.background = 'rgba(0,214,143,0.12)';
+    title.textContent = lang === 'bn' ? 'ভালো ফলাফল!' : 'Good Result!';
+    title.style.color = 'var(--correct)';
+  } else {
+    icon.innerHTML = '<i class="fas fa-book-reader" style="color:var(--wrong)"></i>';
+    icon.style.background = 'rgba(255,77,106,0.12)';
+    title.textContent = lang === 'bn' ? 'আরও অনুশীলণ দরকার' : 'More Practice Needed';
+    title.style.color = 'var(--wrong)';
+  }
+  sub.textContent = lang === 'bn'
+    ? `আপনি ${correct}টি প্রশ্নের সঠিক উত্তর দিয়েছেন ${50}টি প্রশ্নের মধ্যে।`
+    : `You answered ${correct} out of 50 questions correctly.`;
+
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resSkip').textContent = skip;
+  document.getElementById('resMarks').textContent = `${correct}/50`;
+
+  setTimeout(() => {
+    document.getElementById('resBar').style.width = `${pct}%`;
+  }, 200);
+}
+
+// ===================== SOLUTIONS =====================
+function showSolutions() {
+  goTo('secSolutions');
+  updateLangUI();
+  const c = document.getElementById('solList');
+  const pre = lang === 'bn' ? ['ক.','খ.','গ.','ঘ.'] : ['(a)','(b)','(c)','(d)'];
+  const correctLabel = lang === 'bn' ? 'সঠিক উত্তর' : 'Correct Answer';
+  const yourLabel = lang === 'bn' ? 'আপনার উত্তর' : 'Your Answer';
+  const solLabel = lang === 'bn' ? 'সমাধান' : 'Solution';
+
+  let h = '';
+  QS.forEach((q, i) => {
+    const qt = lang === 'bn' ? q.q_bn : q.q_en;
+    const ops = lang === 'bn' ? q.o_bn : q.o_en;
+    const sol = lang === 'bn' ? q.sol_bn : q.sol_en;
+    const userGot = userAns[i] === q.ans;
+    const statusColor = userAns[i] === -1 ? 'var(--muted)' : (userGot ? 'var(--correct)' : 'var(--wrong)');
+    const statusIcon = userAns[i] === -1 ? 'fa-minus-circle' : (userGot ? 'fa-check-circle' : 'fa-times-circle');
+    const statusText = userAns[i] === -1
+      ? (lang === 'bn' ? 'বাদ' : 'Skipped')
+      : (userGot ? (lang === 'bn' ? 'সঠিক' : 'Correct') : (lang === 'bn' ? 'ভুল' : 'Wrong'));
+
+    h += `<div class="sol-card glass rounded-xl p-5 mb-4" style="animation:fadeUp 0.4s ease ${i*20}ms both">
+      <div class="flex items-start gap-3 mb-3">
+        <span class="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold" style="background:rgba(0,229,160,0.15);color:var(--accent)">${i+1}</span>
+        <div class="flex-1">
+          <p class="text-sm md:text-base leading-relaxed font-${lang==='bn'?'bn':'en'}">${qt}</p>
+        </div>
+        <span class="flex-shrink-0 text-xs font-bold px-2 py-1 rounded-md flex items-center gap-1" style="background:${statusColor}22;color:${statusColor}">
+          <i class="fas ${statusIcon}"></i>${statusText}
+        </span>
+      </div>
+      <div class="space-y-1.5 ml-10 mb-4">
+        ${ops.map((o, j) => {
+          let cls = 'rounded-lg px-3 py-2 text-sm border flex items-center gap-2.5';
+          let bColor = 'var(--border)';
+          let badgeBg = 'var(--border)';
+          let badgeColor = 'var(--fg)';
+          if (j === q.ans) { bColor = 'var(--correct)'; badgeBg = 'var(--correct)'; badgeColor = '#000'; cls += ' '; }
+          if (userAns[i] === j && j !== q.ans) { bColor = 'var(--wrong)'; badgeBg = 'var(--wrong)'; badgeColor = '#000'; }
+          return `<div class="${cls}" style="border-color:${bColor};background:${j===q.ans?'rgba(0,214,143,0.08)':userAns[i]===j&&j!==q.ans?'rgba(255,77,106,0.08)':'transparent'}">
+            <span class="flex-shrink-0 w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold" style="background:${badgeBg};color:${badgeColor}">${pre[j]}</span>
+            <span class="font-${lang==='bn'?'bn':'en'}">${o}</span>
+            ${j===q.ans?'<i class="fas fa-check ml-auto text-xs" style="color:var(--correct)"></i>':''}
+            ${userAns[i]===j&&j!==q.ans?'<i class="fas fa-times ml-auto text-xs" style="color:var(--wrong)"></i>':''}
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="ml-10 glass rounded-lg p-3">
+        <p class="text-xs font-bold mb-1.5" style="color:var(--accent)"><i class="fas fa-lightbulb mr-1"></i>${solLabel}:</p>
+        <p class="text-sm leading-relaxed font-${lang==='bn'?'bn':'en'}" style="color:var(--muted)">${sol}</p>
+      </div>
+    </div>`;
+  });
+  c.innerHTML = h;
+  renderMathInElement(c, {delimiters:[{left:'$',right:'$',display:false},{left:'$$',right:'$$',display:true}],throwOnError:false});
+}
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  chooseLang('bn');
+  updateLangUI();
+});
+</script>
+</body>
+</html>
